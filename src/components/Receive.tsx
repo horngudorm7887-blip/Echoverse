@@ -8,24 +8,24 @@ import { Button } from './ui/button'
 
 async function receive(ticket: string) {
   if (cloud || location.hostname !== '127.0.0.1' || !/^[a-f0-9]{48}$/.test(ticket))
-    throw Error('Open this link in the local Sonora preview.')
+    throw Error('Open this link in the local Echoverse preview.')
   const request = (part: string) =>
-    fetch('/__sonora/inbox/' + part, {
+    fetch('/__echoverse/inbox/' + part, {
       method: 'POST',
-      headers: { 'X-Sonora-Ticket': ticket },
+      headers: { 'X-Echoverse-Ticket': ticket },
       cache: 'no-store',
       redirect: 'error',
       mode: 'same-origin',
     })
   const res = await request('file')
-  const filename = res.headers.get('X-Sonora-Name')
+  const filename = res.headers.get('X-Echoverse-Name')
   if (!res.ok || !filename)
     throw Error(
       'This local import link is no longer active. Check your library or upload the file directly.',
     )
   const file = new File([await res.blob()], decodeURIComponent(filename))
-  const title = decodeURIComponent(res.headers.get('X-Sonora-Title') || '')
-  const artist = decodeURIComponent(res.headers.get('X-Sonora-Artist') || '')
+  const title = decodeURIComponent(res.headers.get('X-Echoverse-Title') || '')
+  const artist = decodeURIComponent(res.headers.get('X-Echoverse-Artist') || '')
   try {
     await importSong(file, () => {}, { title, artist })
   } catch (e) {

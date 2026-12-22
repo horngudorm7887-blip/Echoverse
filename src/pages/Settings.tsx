@@ -118,7 +118,7 @@ export default function Settings() {
         )}
       </section>
       <section>
-        <h2>Sonora</h2>
+        <h2>Echoverse</h2>
         <button className="choice" onClick={() => open({ kind: 'install' })}>
           Install app
           <ChevronRight />

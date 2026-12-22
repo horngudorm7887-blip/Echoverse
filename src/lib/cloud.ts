@@ -58,7 +58,7 @@ type ListRow = {
 }
 export async function fetchLibrary(): Promise<Library> {
   const profile = check(await db.from('profiles').select('display_name').maybeSingle())
-  if (!profile) throw Error('This account has not been approved for Sonora.')
+  if (!profile) throw Error('This account has not been approved for Echoverse.')
   const [songs, lists, favs, history, preferences, playback] = await Promise.all([
     rows('tracks', '*,artists(name),albums(name),genres(name)'),
     rows('playlists', '*,playlist_tracks(track_id,position)'),

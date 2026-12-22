@@ -1,4 +1,4 @@
-name: Sonora Pages
+name: Echoverse Pages
 on:
   push:
     branches: [main]

@@ -1,4 +1,4 @@
-// Generate WAV fixtures for browser and storage tests without shipping audio in Sonora.
+// Generate WAV fixtures for browser and storage tests without shipping audio in Echoverse.
 export function compose(seed: number, seconds: number) {
   const rate = 22050
   const count = seconds * rate

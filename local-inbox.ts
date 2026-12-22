@@ -6,16 +6,16 @@ import type { Plugin } from 'vite'
 // The path comes from the preview process. No request is allowed to specify a file path.
 export function localInbox(): Plugin {
   return {
-    name: 'sonora-local-inbox',
+    name: 'echoverse-local-inbox',
     configurePreviewServer(server) {
-      const file = process.env.SONORA_LOCAL_FILE
-      const ticket = process.env.SONORA_LOCAL_TICKET
+      const file = process.env.ECHOVERSE_LOCAL_FILE
+      const ticket = process.env.ECHOVERSE_LOCAL_TICKET
       if (!file || !ticket || !/^[a-f0-9]{48}$/.test(ticket)) return
       const info = statSync(file)
       if (!info.isFile() || info.size > 95_000_000 || !/^\.(mp3|m4a|aac|wav|flac)$/i.test(extname(file)))
         throw Error('Select a supported audio file under 95 MB.')
       let pending = true
-      server.middlewares.use('/__sonora/inbox', (req, res) => {
+      server.middlewares.use('/__echoverse/inbox', (req, res) => {
         res.setHeader('Cache-Control', 'private, no-store')
         res.setHeader('Cross-Origin-Resource-Policy', 'same-origin')
         const host = '127.0.0.1:' + req.socket.localPort
@@ -25,7 +25,7 @@ export function localInbox(): Plugin {
           req.headers.host !== host ||
           req.headers.origin !== 'http://' + host ||
           req.headers['sec-fetch-site'] !== 'same-origin' ||
-          req.headers['x-sonora-ticket'] !== ticket ||
+          req.headers['x-echoverse-ticket'] !== ticket ||
           req.method !== 'POST'
         ) {
           res.writeHead(404).end()
@@ -33,7 +33,7 @@ export function localInbox(): Plugin {
         }
         if (req.url === '/received') {
           pending = false
-          console.info('Sonora received confirmation that local import is saved.')
+          console.info('Echoverse received confirmation that local import is saved.')
           res.writeHead(204).end()
           return
         }
@@ -43,11 +43,11 @@ export function localInbox(): Plugin {
         }
         res.setHeader('Content-Type', 'application/octet-stream')
         res.setHeader('Content-Length', info.size)
-        res.setHeader('X-Sonora-Name', encodeURIComponent(basename(file)))
-        if (process.env.SONORA_LOCAL_TITLE)
-          res.setHeader('X-Sonora-Title', encodeURIComponent(process.env.SONORA_LOCAL_TITLE))
-        if (process.env.SONORA_LOCAL_ARTIST)
-          res.setHeader('X-Sonora-Artist', encodeURIComponent(process.env.SONORA_LOCAL_ARTIST))
+        res.setHeader('X-Echoverse-Name', encodeURIComponent(basename(file)))
+        if (process.env.ECHOVERSE_LOCAL_TITLE)
+          res.setHeader('X-Echoverse-Title', encodeURIComponent(process.env.ECHOVERSE_LOCAL_TITLE))
+        if (process.env.ECHOVERSE_LOCAL_ARTIST)
+          res.setHeader('X-Echoverse-Artist', encodeURIComponent(process.env.ECHOVERSE_LOCAL_ARTIST))
         const input = createReadStream(file)
         input.on('error', () => res.destroy())
         input.pipe(res)

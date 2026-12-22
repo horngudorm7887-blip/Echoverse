@@ -19,8 +19,8 @@ export default defineConfig(({ mode }) => {
       VitePWA({
         registerType: 'prompt',
         manifest: {
-          name: 'Sonora Music',
-          short_name: 'Sonora',
+          name: 'Echoverse',
+          short_name: 'Echoverse',
           description: 'Your personal music library',
           theme_color: '#101011',
           background_color: '#101011',
@@ -37,7 +37,7 @@ export default defineConfig(({ mode }) => {
           globPatterns: ['**/*.{js,css,html,svg,png,webp,woff2}'],
           navigateFallback: base + 'index.html',
           cleanupOutdatedCaches: true,
-          ...(process.env.SONORA_REPLACE_DEMO_BUILD === '1'
+          ...(process.env.ECHOVERSE_REPLACE_DEMO_BUILD === '1'
             ? { skipWaiting: true, clientsClaim: true }
             : {}),
         },

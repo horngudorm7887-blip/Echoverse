@@ -1,4 +1,6 @@
-# Sonora
+# Echoverse
+
+[Open Echoverse](https://music.alwx.tech/) to import and play music. The public site stores tracks in your browser on this device.
 
 A personal music player built with React, Vite, strict TypeScript, Tailwind CSS, a shadcn/ui button and Radix primitives, Lucide, Motion and Zustand. The production frontend is static. Supabase handles accounts and PostgreSQL, and a Cloudflare Worker guards a private R2 bucket. No always-on Node.js service is required.
 
@@ -11,11 +13,11 @@ pnpm install --frozen-lockfile
 pnpm dev --host 127.0.0.1 --port 5173
 ```
 
-Open [Sonora locally](http://127.0.0.1:5173/). Use the same host, port and browser profile on later visits. Each browser origin has separate storage.
+Open [Echoverse locally](http://127.0.0.1:5173/). Use the same host, port and browser profile on later visits. Each browser origin has separate storage.
 
-With the three cloud variables empty, Sonora stores imports and metadata in this browser's IndexedDB. Local mode has no sign-in gate. Use it only in a trusted browser profile and keep originals backed up. Clearing site data or browser storage eviction can erase the library.
+With the three cloud variables empty, Echoverse stores imports and metadata in this browser's IndexedDB. Local mode has no sign-in gate. Use it only in a trusted browser profile and keep originals backed up. Clearing site data or browser storage eviction can erase the library.
 
-Both modes start empty. Sonora removes legacy examples on startup, keeping uploads, personal playlists and listening history for imported songs. Any former example playlist containing your uploads is retained with those songs only. Local and cloud libraries remain separate.
+Both modes start empty. Echoverse removes legacy examples on startup, keeping uploads, personal playlists and listening history for imported songs. Any former example playlist containing your uploads is retained with those songs only. Local and cloud libraries remain separate.
 
 ## Using the app
 
@@ -58,7 +60,7 @@ Deleting an Auth user or profile cascades through their database records. It doe
 
 ### 2. Cloudflare R2 and Worker
 
-1. Create a private R2 bucket, for example `sonora-private`. Leave the public development URL and public bucket domains disabled. No R2 access key is needed by the app. Wrangler binds the bucket as `MUSIC`.
+1. Create a private R2 bucket, for example `echoverse-private`. Leave the public development URL and public bucket domains disabled. No R2 access key is needed by the app. Wrangler binds the bucket as `MUSIC`.
 2. Update [worker/wrangler.jsonc](worker/wrangler.jsonc) with that bucket name, your Supabase project URL without a trailing slash, its publishable key and the exact allowed frontend origins. Separate origins with commas. Do not include paths or trailing slashes. A Pages project at `https://OWNER.github.io/REPO/` has origin `https://OWNER.github.io`. Prefer a dedicated origin such as `https://music.alwx.tech` to isolate browser storage.
 3. Generate at least 32 random bytes in a password manager for `STREAM_SECRET`. Put it only in a Cloudflare Worker secret. For local Worker development, copy [worker/.dev.vars.example](worker/.dev.vars.example) to `worker/.dev.vars` and fill in the values there. Do not commit that file. The local Worker uses emulated R2 by default. Pair it with a **separate test Supabase project** to avoid production rows referencing local objects.
 4. Validate and run locally from the project root.
@@ -99,7 +101,7 @@ Sign in, upload a disposable song and verify its metadata and cover, seeking, pl
 
 1. When authorized, push the project including `pnpm-lock.yaml` to a GitHub repository. Under **Settings → Pages** choose GitHub Actions as the source. Configure repository Actions variables using the names above, and protect the github-pages environment if desired. See [GitHub Pages custom workflows](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages).
 2. The workflow reads the Pages base path from GitHub. A repository site uses `/REPO/` and a custom domain uses `/`. The optional `VITE_BASE_PATH` variable overrides detection. Hash routing preserves deep links without rewrite rules. Validate the Pages origin in the Worker allowlist if using cloud mode.
-3. Run **Sonora Pages** from main with the publish option checked to redeploy after a domain change. Set the repository variable `ENABLE_PAGES_DEPLOY=false` to disable automatic publishing on pushes.
+3. Run **Echoverse Pages** from main with the publish option checked to redeploy after a domain change. Set the repository variable `ENABLE_PAGES_DEPLOY=false` to disable automatic publishing on pushes.
 4. When authorized to use the domain, verify domain ownership with GitHub, set **music.alwx.tech** as the Pages custom domain, then point the `music` DNS CNAME at `OWNER.github.io` without a repository path. Follow [GitHub's custom-domain instructions](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site). Enable **Enforce HTTPS** after the certificate is issued. Rebuild for `/`, update Auth site URL and allow only the intended Worker origins. No CNAME file is required for this Actions deployment.
 
 ## Mobile installation and offline use

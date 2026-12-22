@@ -26,7 +26,7 @@ const titles = {
   delete: 'Delete track?',
   add: 'Add to playlist',
   clear: 'Remove downloads?',
-  install: 'Install Sonora',
+  install: 'Install Echoverse',
   shortcuts: 'Keyboard shortcuts',
 }
 export default function Modals() {
@@ -175,7 +175,7 @@ export default function Modals() {
             </>
           ) : kind === 'install' ? (
             <p>
-              On iPhone or iPad, open Sonora in Safari. Tap Share, then Add to Home Screen and Add. On
+              On iPhone or iPad, open Echoverse in Safari. Tap Share, then Add to Home Screen and Add. On
               Android, open the Chrome menu and choose Install app or Add to Home screen. Use HTTPS for
               installation. Tap Play before locking your screen. Your device can interrupt or suspend
               background audio.

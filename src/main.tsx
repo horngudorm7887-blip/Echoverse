@@ -47,7 +47,7 @@ function Brand() {
   return (
     <Link to="/" className="brand">
       <img src={asset('mark.svg')} alt="" />
-      Sonora
+      Echoverse
     </Link>
   )
 }

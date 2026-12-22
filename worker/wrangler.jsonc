@@ -1,9 +1,9 @@
 {
   "$schema":"../node_modules/wrangler/config-schema.json",
-  "name":"sonora-media",
+  "name":"echoverse-media",
   "main":"src/index.ts",
   "compatibility_date":"2026-04-01",
-  "r2_buckets":[{"binding":"MUSIC","bucket_name":"sonora-private"}],
+  "r2_buckets":[{"binding":"MUSIC","bucket_name":"echoverse-private"}],
   "vars":{
     "SUPABASE_URL":"https://PROJECT_REF.supabase.co",
     "SUPABASE_PUBLISHABLE_KEY":"sb_publishable_REPLACE_ME",

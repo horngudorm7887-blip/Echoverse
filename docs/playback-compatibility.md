@@ -34,7 +34,7 @@ A separate local development run moved another headless tab to the front. Both p
 
 - [Simulated cloud browser test](../e2e/offline.cloud.ts) used the real frontend and Supabase JS client with intercepted requests to reserved .invalid domains. A rejected first stream was renewed. Streaming left Downloads empty, explicit Download enabled offline replay, and logout cleared account records in IndexedDB. This does not test hosted Auth or network latency.
 - Eleven Vitest tests passed. Two cover removal of legacy demo data while retaining imported music, favorites, history, lyrics, queue state and playlist edits. The database test used PGlite with a minimal Auth schema to exercise the migration, RLS, cross-owner foreign keys, denied self-registration, atomic playlist writes and cascades. The storage test used workerd, simulated Auth responses and local R2 emulation for streaming PUT, signed range GET, HEAD and DELETE. Other tests exercised URL expiry, denied access, file signatures, range parsing, queue boundaries, lyrics, synthesis and reordering.
-- ESLint, strict TypeScript, production Vite builds at `/` and `/sonora/`, service worker generation and a Wrangler dry run passed. No physical device deployment or hosted integration was performed.
+- ESLint, strict TypeScript, production Vite builds at `/` and `/Echoverse/`, service worker generation and a Wrangler dry run passed. Chrome on the hosted site was tested with a generated WAV, an offline reload and local playback. Physical device and hosted cloud sync tests are still pending.
 
 ## Why background audio can stop
 

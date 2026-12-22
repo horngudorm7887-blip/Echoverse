@@ -5,6 +5,7 @@ let owner = ''
 export const scope = (uid: string) => {
   owner = uid
 }
+// Keep the original IndexedDB prefix so upgrades can still read existing libraries and audio.
 export const key = (path: string) => 'sonora:' + owner + ':' + path
 export const snapshot = () => get<Library>(key('library'))
 export const persist = (lib: Library) => set(key('library'), lib)
