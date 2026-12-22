@@ -1,0 +1,14 @@
+minimumReleaseAgeExclude:
+  - '@supabase/auth-js@2.121.0'
+  - '@supabase/functions-js@2.121.0'
+  - '@supabase/postgrest-js@2.121.0'
+  - '@supabase/realtime-js@2.121.0'
+  - '@supabase/storage-js@2.121.0'
+  - '@supabase/supabase-js@2.121.0'
+
+fetchTimeout: 420000
+networkConcurrency: 5
+allowBuilds:
+  esbuild: true
+  sharp: false
+  workerd: true

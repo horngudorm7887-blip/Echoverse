@@ -1,0 +1,13 @@
+{
+  "$schema":"../node_modules/wrangler/config-schema.json",
+  "name":"sonora-media",
+  "main":"src/index.ts",
+  "compatibility_date":"2026-04-01",
+  "r2_buckets":[{"binding":"MUSIC","bucket_name":"sonora-private"}],
+  "vars":{
+    "SUPABASE_URL":"https://PROJECT_REF.supabase.co",
+    "SUPABASE_PUBLISHABLE_KEY":"sb_publishable_REPLACE_ME",
+    "ALLOWED_ORIGINS":"https://music.alwx.tech"
+  },
+  "observability":{"enabled":false}
+}
