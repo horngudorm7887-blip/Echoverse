@@ -4,7 +4,7 @@ import { demo } from '../tests/legacy'
 // Seed the isolated test browser with tagged imports plus a legacy entry to exercise migration.
 export async function loadTestLibrary(page: Page) {
   await page.goto('/')
-  await expect(page.locator('h1')).toHaveText('Your library starts here')
+  await expect(page.locator('h1')).toHaveText('bye x Into You')
   const library = demo()
   const sample = library.tracks[0]
   library.tracks = library.tracks.map((t) => ({

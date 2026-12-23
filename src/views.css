@@ -7,6 +7,10 @@
   text-wrap: balance;
   letter-spacing: -0.045em;
 }
+header .brand,
+header .find {
+  display: none;
+}
 @media (max-width: 640px) {
   .hero h1.long-title {
     font-size: clamp(19px, 5.7vw, 27px);
@@ -395,7 +399,7 @@ select {
 }
 @media (max-width: 1180px) {
   :root {
-    --side: 195px;
+    --side: 212px;
     --gap: 26px;
     --items: 5;
     --space: 17px;
@@ -411,8 +415,8 @@ select {
     gap: 14px;
   }
   .hero {
-    height: 240px;
-    min-height: 240px;
+    height: 306px;
+    min-height: 292px;
   }
   .playing {
     gap: 6px;
@@ -468,8 +472,8 @@ select {
     --gap: 20px;
   }
   .hero {
-    height: 235px;
-    min-height: 235px;
+    height: 288px;
+    min-height: 270px;
   }
   .hero-copy {
     padding: 0 24px;
@@ -543,6 +547,22 @@ select {
     width: 22px;
     height: 22px;
   }
+  header:not(.search-open) .brand {
+    display: flex;
+    margin-right: auto;
+    font-size: 20px;
+    gap: 7px;
+  }
+  header .brand img {
+    width: 28px;
+  }
+  header:not(.search-open) .find {
+    display: grid;
+    color: var(--text);
+  }
+  header:not(.search-open) .search {
+    display: none;
+  }
   .search {
     height: 38px;
     padding: 0 10px;
@@ -550,7 +570,7 @@ select {
     overflow: hidden;
   }
   .search input {
-    font-size: 13px;
+    font-size: 16px;
     text-overflow: ellipsis;
   }
   .search svg {
@@ -577,59 +597,71 @@ select {
     font-size: 14px;
   }
   .hero {
-    height: 226px;
+    height: clamp(344px, 89vw, 415px);
     min-height: 0;
     border-radius: 16px;
+    align-items: end;
   }
-  .hero.wide img {
-    object-position: 78% 50%;
+  .hero.night-drive img {
+    object-position: 88% 61%;
+    width: 100%;
+    height: 74%;
+    mask-image: none;
   }
-  .hero.wide:after {
+  .hero.night-drive:after,
+  .hero:after {
     background:
-      linear-gradient(90deg, #090909be, transparent 95%),
-      linear-gradient(0deg, #09090980, transparent 95%);
+      linear-gradient(0deg, #100b1b 27%, #100b1bde 40%, transparent 68%),
+      linear-gradient(115deg, #100b1b8c, transparent 48%);
   }
   .hero-copy {
-    width: 91%;
-    padding: 0 19px;
+    width: 100%;
+    padding: 0 20px 21px;
   }
   .hero h1 {
-    font-size: clamp(32px, 9.2vw, 43px);
-    margin: 13px 0 6px;
+    font-size: clamp(30px, 8.5vw, 41px);
+    margin: 10px 0 6px;
   }
   .kicker {
-    font-size: 9px;
+    font-size: 10px;
     letter-spacing: 1.35px;
     gap: 6px;
+    position: absolute;
+    top: 16px;
+    background: #0a0716b8;
+    border-radius: 24px;
+    padding: 6px 10px;
   }
   .byline {
-    font-size: 13px;
+    font-size: 15px;
   }
   .byline span {
-    margin: 0 7px;
+    margin: 0 2px;
   }
   .hero-buttons {
-    gap: 8px;
+    gap: clamp(5px, 2vw, 12px);
+    margin-top: 17px;
   }
   .hero-buttons .icon {
-    width: 35px;
-    height: 35px;
+    width: 40px;
+    height: 40px;
   }
   .hero-buttons .icon svg {
     width: 17px;
   }
   .hero-buttons [data-slot] {
-    height: 37px;
-    min-height: 37px;
+    height: 41px;
+    min-height: 41px;
     font-size: 13px;
-    padding: 0 19px;
+    padding: 0 clamp(12px, 4vw, 22px);
   }
   .hero-buttons [data-slot] svg {
     width: 15px;
   }
   .dots {
-    right: 14px;
-    bottom: 6px;
+    right: 10px;
+    bottom: auto;
+    top: 17px;
   }
   .dots button {
     padding: 0 3px;
@@ -690,6 +722,37 @@ select {
   }
   .song .cover {
     width: 42px;
+  }
+  .song.release-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    padding: 12px 13px;
+    gap: 4px 10px;
+  }
+  .release-row .info strong {
+    font-size: 14px;
+  }
+  .release-row .song-tools {
+    grid-column: 2;
+    grid-row: 1;
+    gap: 0;
+    margin-right: -6px;
+  }
+  .release-row .waveform {
+    height: 34px;
+  }
+  .release-row .length {
+    justify-self: end;
+  }
+  .release-row .song-tools .icon:first-child {
+    display: none;
+  }
+  .release-row .length {
+    grid-column: 2;
+    grid-row: 2;
+  }
+  .release-row .waveform {
+    width: calc(100% + 32px);
   }
   .player {
     bottom: calc(64px + env(safe-area-inset-bottom));
@@ -806,6 +869,26 @@ select {
   .form textarea,
   .settings form input {
     font-size: 16px;
+  }
+}
+@media (max-width: 365px) {
+  header {
+    gap: 5px;
+  }
+  header .brand img {
+    display: none;
+  }
+  .hero-copy {
+    padding: 0 14px 16px;
+  }
+  .hero-buttons {
+    gap: 6px;
+  }
+  .player .controls .icon:nth-child(4) {
+    display: none;
+  }
+  .player .playing .icon {
+    display: none;
   }
 }
 @media (prefers-reduced-motion: reduce) {

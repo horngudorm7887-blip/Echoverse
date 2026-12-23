@@ -1,12 +1,14 @@
 import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { motion } from 'motion/react'
-import { ArrowRight, AudioLines, Upload } from 'lucide-react'
+import { ArrowRight, AudioLines, Upload, ListPlus } from 'lucide-react'
 import { useApp, open } from '@/store'
-import { byIds, shuffled, type Track } from '@/lib/model'
+import { byIds, duration, shuffled, type Track } from '@/lib/model'
+import { isRelease, remix } from '@/lib/catalog'
 import { playSong, toggle, usePlayer } from '@/player'
 import { Button } from '@/components/ui/button'
-import { Like, More, Shelf, TrackRows, useArt } from '@/components/Music'
+import { Icon, Like, More, Shelf, TrackRows, useArt } from '@/components/Music'
+import { ReleaseRow } from '@/components/ReleaseRow'
 import { PlayIcon } from '@/components/Player'
 
 function Hero({ tracks, recent }: { tracks: Track[]; recent: Track[] }) {
@@ -24,7 +26,7 @@ function Hero({ tracks, recent }: { tracks: Track[]; recent: Track[] }) {
   const playing = usePlayer((s) => s.playing || s.busy)
   const src = useArt(t.cover)
   return (
-    <div className="hero">
+    <div className={'hero' + (t.cover === remix.cover ? ' night-drive' : '')}>
       {src && (
         <motion.img key={src} initial={{ opacity: 0 }} animate={{ opacity: 1 }} src={src} alt="" />
       )}
@@ -35,18 +37,19 @@ function Hero({ tracks, recent }: { tracks: Track[]; recent: Track[] }) {
             ? 'Now playing'
             : active && recent.some((item) => item.id === t.id)
               ? 'Continue listening'
-              : 'From your library'}
+              : isRelease(t)
+                ? 'Featured release'
+                : 'From your library'}
         </div>
         <h1 title={t.title} className={t.title.length > 22 ? 'long-title' : 'truncate'}>
           {t.title}
         </h1>
-        <div className="byline truncate">
-          {t.artist}
+        <div className="byline">
+          <strong className="truncate">{t.artist}</strong>
           {t.album !== 'Unknown album' && !t.album.startsWith(t.artist + ' - ') && (
-            <>
-              <span>•</span>
-              {t.album}
-            </>
+            <div className="version truncate">
+              {t.album} <span>·</span> {duration(t.duration)}
+            </div>
           )}
         </div>
         <div className="hero-buttons">
@@ -60,9 +63,12 @@ function Hero({ tracks, recent }: { tracks: Track[]; recent: Track[] }) {
             }}
           >
             <PlayIcon active={active} />
-            {active && playing ? 'Pause' : 'Play'}
+            {active && playing ? 'Pause' : 'Play now'}
           </Button>
           <Like t={t} />
+          <Icon label="Add to playlist" onClick={() => open({ kind: 'add', track: t.id })}>
+            <ListPlus />
+          </Icon>
           <More t={t} />
         </div>
       </div>
@@ -104,13 +110,17 @@ export default function Home() {
         <div className="heading">
           <h2>Recently added</h2>
           <Link className="view" to="/library">
-            View all <ArrowRight size={15} />
+            View library <ArrowRight size={15} />
           </Link>
         </div>
-        <TrackRows tracks={tracks.slice(0, 5)} />
+        {tracks.length === 1 && isRelease(tracks[0]) ? (
+          <ReleaseRow track={tracks[0]} />
+        ) : (
+          <TrackRows tracks={tracks.slice(0, 5)} />
+        )}
       </section>
       <Shelf title="Your playlists" lists={lists} />
-      <Shelf title="Favorites" tracks={byIds(tracks, favorites)} />
+      {tracks.length > 1 && <Shelf title="Favorites" tracks={byIds(tracks, favorites)} />}
       {recent.length > 1 && (
         <Shelf
           title="Most played"

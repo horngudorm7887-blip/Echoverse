@@ -1,12 +1,43 @@
 import { loadTestLibrary } from './fixture'
 import { expect, test } from '@playwright/test'
 import { compose } from '../tests/synth'
-test('starts empty, accepts file drops and plays the import after offline reload', async ({
+test('streams the public release, seeks, saves offline and removes its download', async ({
   page,
   context,
 }) => {
   await page.goto('/')
-  await expect(page.locator('h1')).toHaveText('Your library starts here')
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('bye x Into You')
+  await expect(page.locator('.song')).toHaveCount(1)
+  await expect(page.locator('.byline')).toContainText('Ariana Grande')
+  await page.getByRole('button', { name: 'Play now', exact: true }).click()
+  const position = () =>
+    page.getByLabel('Seek', { exact: true }).evaluate((el) => Number((el as HTMLInputElement).value))
+  await expect.poll(position, { timeout: 15000 }).toBeGreaterThan(0.2)
+  await page.locator('footer').getByLabel('Pause', { exact: true }).click()
+  await page.getByLabel('Seek in waveform').press('End')
+  await expect.poll(position).toBeGreaterThan(588)
+  await page.getByLabel('Seek in waveform').press('Home')
+  await page.getByRole('button', { name: 'Save offline', exact: true }).click()
+  await expect(page.getByLabel('Remove download', { exact: true })).toBeEnabled({ timeout: 45000 })
+  await page.evaluate(async () => {
+    await navigator.serviceWorker.ready
+  })
+  await context.setOffline(true)
+  await page.reload()
+  await page.locator('footer').getByLabel('Play', { exact: true }).click()
+  await expect.poll(position).toBeGreaterThan(0.2)
+  await page.locator('footer').getByLabel('Pause', { exact: true }).click()
+  await page.getByRole('button', { name: 'Remove download', exact: true }).click()
+  await expect(page.getByLabel('Save offline', { exact: true })).toBeVisible()
+  await page.reload()
+  await expect(page.locator('.song')).toHaveCount(1)
+})
+test('accepts file drops alongside the public release and plays the import after offline reload', async ({
+  page,
+  context,
+}) => {
+  await page.goto('/')
+  await expect(page.locator('h1')).toHaveText('bye x Into You')
   const wav = Buffer.from(await compose(4, 6).arrayBuffer()).toString('base64')
   await page.evaluate((wav) => {
     const dataTransfer = new DataTransfer()
@@ -16,6 +47,9 @@ test('starts empty, accepts file drops and plays the import after offline reload
   }, wav)
   await expect(page.getByText('Added', { exact: true })).toBeVisible()
   await page.getByText('Done', { exact: true }).click()
+  await expect(page.locator('.song')).toHaveCount(2)
+  await page.locator('.song').getByRole('button', { name: 'Play Coast', exact: true }).click()
+  await page.locator('footer').getByLabel('Pause', { exact: true }).click()
   await page.evaluate(async () => {
     await navigator.serviceWorker.ready
   })

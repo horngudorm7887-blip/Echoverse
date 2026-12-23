@@ -147,7 +147,7 @@ export default function Modals() {
               <p className="my-4">
                 {cloud
                   ? 'Music is saved in your private cloud library.'
-                  : 'Music is saved on this device in this browser.'}
+                  : 'Only you can see these imports in this browser. Adding a file here won’t publish it to Echoverse.'}
               </p>
               <div aria-live="polite">
                 {files.map((f, i) => (
@@ -212,6 +212,7 @@ export default function Modals() {
                 <>
                   {t ? (
                     <>
+                      {!cloud && <p>Edits are saved in this browser only.</p>}
                       {(['title', 'artist', 'album', 'genre'] as const).map((k) => (
                         <label key={k} className="capitalize">
                           {k}

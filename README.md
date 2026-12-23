@@ -1,6 +1,6 @@
 # Echoverse
 
-[Open Echoverse](https://music.alwx.tech/) to import and play music. The public site stores tracks in your browser on this device.
+[Open Echoverse](https://music.alwx.tech/) to stream the featured release. **Save offline** keeps a local copy on this device. **Upload music** adds personal tracks to the current browser.
 
 A personal music player built with React, Vite, strict TypeScript, Tailwind CSS, a shadcn/ui button and Radix primitives, Lucide, Motion and Zustand. The production frontend is static. Supabase handles accounts and PostgreSQL, and a Cloudflare Worker guards a private R2 bucket. No always-on Node.js service is required.
 
@@ -17,7 +17,7 @@ Open [Echoverse locally](http://127.0.0.1:5173/). Use the same host, port and br
 
 With the three cloud variables empty, Echoverse stores imports and metadata in this browser's IndexedDB. Local mode has no sign-in gate. Use it only in a trusted browser profile and keep originals backed up. Clearing site data or browser storage eviction can erase the library.
 
-Both modes start empty. Echoverse removes legacy examples on startup, keeping uploads, personal playlists and listening history for imported songs. Any former example playlist containing your uploads is retained with those songs only. Local and cloud libraries remain separate.
+The browser library includes the public release listed in `src/lib/catalog.ts`. Its MP3 and artwork are public files, accessible without an account. An existing copy of the same recording takes precedence. Echoverse removes legacy examples on startup, keeping imports, personal playlists and listening history. Private cloud libraries remain separate.
 
 ## Using the app
 
@@ -97,7 +97,7 @@ Sign in, upload a disposable song and verify its metadata and cover, seeking, pl
 
 ## GitHub Pages and music.alwx.tech
 
-[The workflow](.github/workflows/pages.yml) checks pull requests and deploys successful pushes to main. It publishes only the static frontend. Music stays in each browser unless the cloud services are separately configured.
+[The workflow](.github/workflows/pages.yml) checks pull requests and deploys successful pushes to main. It publishes the static frontend, including the public release under `public/music/`. Browser imports are never added to the repo by the player.
 
 1. When authorized, push the project including `pnpm-lock.yaml` to a GitHub repository. Under **Settings → Pages** choose GitHub Actions as the source. Configure repository Actions variables using the names above, and protect the github-pages environment if desired. See [GitHub Pages custom workflows](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages).
 2. The workflow reads the Pages base path from GitHub. A repository site uses `/REPO/` and a custom domain uses `/`. The optional `VITE_BASE_PATH` variable overrides detection. Hash routing preserves deep links without rewrite rules. Validate the Pages origin in the Worker allowlist if using cloud mode.

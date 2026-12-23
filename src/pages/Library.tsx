@@ -116,7 +116,9 @@ export default function Library() {
           <Link to="/favorites">Favorites</Link>
         </div>
       )}
-      {pathname === '/downloads' && !cloud && <p>Imported music stays in this browser.</p>}
+      {pathname === '/downloads' && !cloud && (
+        <p>Your imports and offline releases are stored in this browser.</p>
+      )}
       {grouped ? (
         <div className="tiles">
           {groups.map((name) => {
@@ -189,7 +191,9 @@ export default function Library() {
               ? 'No matching music.'
               : pathname === '/downloads' && cloud
                 ? 'Choose Download in a track menu to listen offline.'
-                : 'No tracks here yet.'}
+                : pathname === '/downloads'
+                  ? 'Choose Save offline in the track menu to listen without a connection.'
+                  : 'No tracks here yet.'}
           <Link to="/library" className="on" onClick={() => filter('')}>
             Browse library
           </Link>

@@ -14,6 +14,7 @@ playwright-report/
 .artifacts/
 *.log
 *.mp3
+!public/music/bye-x-into-you.mp3
 *.m4a
 *.flac
 *.wav

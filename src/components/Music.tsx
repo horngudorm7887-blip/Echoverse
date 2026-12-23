@@ -27,6 +27,7 @@ import { asset, byIds, duration, reorder, type Track, type Playlist } from '@/li
 import { useApp, open, favorite, attempt, changeList, download, notify } from '@/store'
 import { playSong, toggle, enqueue, usePlayer, setQueue } from '@/player'
 import { cloud } from '@/lib/cloud'
+import { isRelease } from '@/lib/catalog'
 import { cn } from '@/lib/utils'
 
 export function Icon({ label, className, ...props }: ComponentProps<'button'> & { label: string }) {
@@ -126,21 +127,25 @@ export function More({ t, list, queue }: { t: Track; list?: Playlist; queue?: bo
               Remove from playlist
             </Menu.Item>
           )}
-          {cloud && (
+          {(cloud || isRelease(t)) && (
             <Menu.Item onSelect={() => attempt(download(t, saved))}>
               {saved ? <CheckCircle2 /> : <Download />}
-              {saved ? 'Remove download' : 'Download'}
+              {saved ? 'Remove download' : isRelease(t) ? 'Save offline' : 'Download'}
             </Menu.Item>
           )}
           <Menu.Item onSelect={() => open({ kind: 'edit', id: t.id })}>
             <Pencil />
             Edit track & lyrics
           </Menu.Item>
-          <Menu.Separator />
-          <Menu.Item className="danger" onSelect={() => open({ kind: 'delete', id: t.id })}>
-            <Trash2 />
-            Delete track
-          </Menu.Item>
+          {!isRelease(t) && (
+            <>
+              <Menu.Separator />
+              <Menu.Item className="danger" onSelect={() => open({ kind: 'delete', id: t.id })}>
+                <Trash2 />
+                Delete track
+              </Menu.Item>
+            </>
+          )}
         </Menu.Content>
       </Menu.Portal>
     </Menu.Root>

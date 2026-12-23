@@ -22,7 +22,11 @@ export default function Settings() {
       <h1>Settings</h1>
       <section>
         <h2>Profile</h2>
-        <p>{cloud ? email : 'Local library · Music and settings stay in this browser.'}</p>
+        <p>
+          {cloud
+            ? email
+            : 'Public releases are available to everyone. Your imports, playlists and settings stay in this browser.'}
+        </p>
         <form
           onSubmit={(e) => {
             e.preventDefault()
@@ -73,7 +77,7 @@ export default function Settings() {
           <input
             type="checkbox"
             checked={prefs.accent === 'auto'}
-            onChange={(e) => preferences({ accent: e.target.checked ? 'auto' : '#bdfa63' })}
+            onChange={(e) => preferences({ accent: e.target.checked ? 'auto' : '#cbb4ff' })}
           />
         </label>
       </section>
@@ -104,7 +108,7 @@ export default function Settings() {
           {disk}
         </p>
         <Link className="choice" to="/downloads">
-          On this device · {downloads.length} tracks
+          On this device · {downloads.length} {downloads.length === 1 ? 'track' : 'tracks'}
           <ChevronRight />
         </Link>
         {cloud && (

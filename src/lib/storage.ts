@@ -1,6 +1,7 @@
 import { get, set, del, keys, delMany } from 'idb-keyval'
 import { cloud, temporaryURL, uploadRemote, removeRemote } from './cloud'
 import { asset, type Library, type Track } from './model'
+import { isRelease, remix } from './catalog'
 let owner = ''
 export const scope = (uid: string) => {
   owner = uid
@@ -22,7 +23,7 @@ export async function put(path: string, file: Blob, progress?: (pct: number) => 
   else await set(key(path), file)
 }
 export async function remove(path: string) {
-  if (!path || path.startsWith('art/')) return
+  if (!path || path.startsWith('art/') || path === remix.audio) return
   if (cloud) await removeRemote(path)
   await del(key(path))
 }
@@ -33,6 +34,16 @@ async function retrieve(path: string) {
 }
 export async function offline(track: Track, erase: boolean) {
   const prefix = key('')
+  if (isRelease(track)) {
+    const audioKey = prefix + remix.audio
+    if (erase) return del(audioKey)
+    const response = await fetch(asset(remix.audio))
+    if (!response.ok) throw Error('Could not download this track. Try again when online.')
+    const data = await response.blob()
+    if (data.size !== remix.bytes) throw Error('Incomplete download. Try again.')
+    if (prefix === key('')) await set(audioKey, data)
+    return
+  }
   if (erase) {
     await delMany([track.audio, track.cover].filter(Boolean).map((p) => prefix + p))
     return
@@ -52,6 +63,10 @@ export async function artwork(path: string) {
 export async function audioURL(t: Track) {
   const local = await get<Blob>(key(t.audio))
   if (local) return URL.createObjectURL(local)
+  if (isRelease(t)) {
+    if (!navigator.onLine) throw Error('Connect to the internet or save the track offline first.')
+    return asset(remix.audio)
+  }
   if (!cloud) throw Error('Audio is missing from this device.')
   if (!navigator.onLine) throw Error('This track has not been downloaded.')
   return temporaryURL(t.audio)

@@ -45,7 +45,7 @@ export const blank = (): Library => ({
   lists: [],
   favorites: [],
   history: [],
-  prefs: { theme: 'dark', accent: '#bdfa63', volume: 0.76, autoplay: true, resume: true },
+  prefs: { theme: 'dark', accent: '#cbb4ff', volume: 0.76, autoplay: true, resume: true },
   play: { current: '', queue: [], position: 0, shuffle: false, repeat: 'off', order: [] },
 })
 export const asset = (path: string) => import.meta.env.BASE_URL + path

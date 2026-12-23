@@ -164,7 +164,9 @@ function Panel({ t }: { t: Track }) {
           {queue ? (
             <>
               <div className="heading">
-                <span>{play.queue.length} tracks</span>
+                <span>
+                  {play.queue.length} {play.queue.length === 1 ? 'track' : 'tracks'}
+                </span>
                 <button className="on" onClick={() => setQueue([t.id])}>
                   Clear other tracks
                 </button>

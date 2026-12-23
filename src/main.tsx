@@ -9,7 +9,7 @@ import {
   ChartNoAxesColumn,
   Settings,
   Plus,
-  UploadCloud,
+  FolderPlus,
   Search,
   X,
   ListMusic,
@@ -87,7 +87,12 @@ function Sidebar({ close }: { close: () => void }) {
             <span className="truncate">{l.name}</span>
           </NavLink>
         ))}
-        {!lists.length && <button onClick={() => open({ kind: 'new' })}>Create a playlist</button>}
+        {!lists.length && (
+          <button className="create-list" onClick={() => open({ kind: 'new' })}>
+            <ListMusic />
+            Create playlist
+          </button>
+        )}
       </nav>
       <nav className="side-bottom">
         <NavLink to="/settings">
@@ -105,6 +110,11 @@ function Header({ show }: { show: () => void }) {
     navigate = useNavigate()
   const query = new URLSearchParams(search).get('q') || ''
   const field = useRef<HTMLInputElement>(null)
+  const [searching, setSearching] = useState(false)
+  function showSearch() {
+    setSearching(true)
+    requestAnimationFrame(() => field.current?.focus())
+  }
   const back = useRef('/')
   const set = (value: string) => {
     if (pathname !== '/search') back.current = pathname + search
@@ -121,7 +131,7 @@ function Header({ show }: { show: () => void }) {
       if (e.key === '/' || e.key === ' ' || e.key.startsWith('Arrow')) {
         if (e.key === ' ' && e.target instanceof HTMLButtonElement) return
         e.preventDefault()
-        if (e.key === '/') field.current?.focus()
+        if (e.key === '/') showSearch()
         if (e.key === ' ') toggle()
         if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
           const direction = e.key === 'ArrowRight' ? 1 : -1
@@ -142,18 +152,23 @@ function Header({ show }: { show: () => void }) {
     return () => window.removeEventListener('keydown', keyboard)
   }, [])
   return (
-    <header>
+    <header className={searching || query ? 'search-open' : ''}>
       <Icon className="mobile" label="Open navigation" onClick={show}>
         <Menu />
+      </Icon>
+      <Brand />
+      <Icon className="find" label="Open search" onClick={showSearch}>
+        <Search />
       </Icon>
       <label className="search">
         <Search size={19} />
         <input
           aria-label="Search music"
           ref={field}
-          placeholder="Search songs, artists, albums..."
+          placeholder="Search songs, artists, albums"
           value={query}
           onChange={(e) => set(e.target.value)}
+          onBlur={() => setSearching(false)}
           onKeyDown={(e) => {
             if (e.key === 'Escape') {
               set('')
@@ -177,7 +192,7 @@ function Header({ show }: { show: () => void }) {
         className="upload"
         onClick={() => open({ kind: 'upload' })}
       >
-        <UploadCloud size={18} />
+        <FolderPlus size={18} />
         <span>Upload music</span>
       </Button>
       <Link to="/settings" className="profile" aria-label="Profile settings">
@@ -259,7 +274,7 @@ function Theme() {
   useEffect(() => {
     const root = document.documentElement
     root.dataset.theme = prefs.theme
-    root.style.setProperty('--accent', prefs.accent === 'auto' ? '#bdfa63' : prefs.accent)
+    root.style.setProperty('--accent', prefs.accent === 'auto' ? '#cbb4ff' : prefs.accent)
     if (src && prefs.accent === 'auto') {
       const img = new Image()
       img.onload = () => {

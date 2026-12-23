@@ -1,4 +1,5 @@
 import { create } from 'zustand'
+import { isRelease, withCatalog } from './lib/catalog'
 import { get, set, del } from 'idb-keyval'
 import {
   blank,
@@ -92,7 +93,11 @@ export async function refreshFiles() {
 async function initialize(owner: string, email = '') {
   scope(owner)
   const cached = await snapshot()
-  const lib = cloud ? (navigator.onLine ? await fetchLibrary() : cached) : uploadsOnly(cached ?? blank())
+  const lib = cloud
+    ? navigator.onLine
+      ? await fetchLibrary()
+      : cached
+    : withCatalog(uploadsOnly(cached ?? blank()))
   if (!lib) throw Error('Go online to load your library for the first time.')
   const pending = cloud ? await get<Listen[]>(key('pending')) : null
   if (pending?.length) {
@@ -246,6 +251,7 @@ export async function changeArt(item: Playlist | Track, art?: Blob) {
   if (art) await remove(old)
 }
 export async function deleteTrack(track: Track) {
+  if (isRelease(track)) throw Error('This release is part of the public catalog.')
   await remove(track.audio)
   await remove(track.cover)
   if (cloud) check(await db.from('tracks').delete().eq('id', track.id))
@@ -253,7 +259,7 @@ export async function deleteTrack(track: Track) {
   await refreshFiles()
 }
 export async function download(t: Track, erase: boolean) {
-  if (!cloud) return
+  if (!cloud && !isRelease(t)) return
   notify(erase ? 'Removing download…' : 'Downloading ' + t.title + '…')
   await offline(t, erase)
   await refreshFiles()
